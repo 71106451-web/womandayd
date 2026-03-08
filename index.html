@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Carta Secreta</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+margin:0;
+padding:0;
+background:#f3dede;
+overflow:hidden;
+}
+
+.screen{
+display:none;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+}
+
+.active{
+display:flex;
+}
+
+.password-screen{
+flex-direction:column;
+}
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(3,60px);
+gap:10px;
+margin-top:20px;
+justify-content:center;
+}
+
+.key{
+background:#d7a9a9;
+border:none;
+border-radius:10px;
+font-size:20px;
+padding:15px;
+cursor:pointer;
+}
+
+.key:hover{
+background:#c48f8f;
+}
+
+.input-display{
+font-size:24px;
+margin-top:20px;
+letter-spacing:8px;
+color:#5c3a2e;
+}
+
+/* carta */
+
+.notepad{
+background:#f5e6e8;
+border:3px solid #8b5e3c;
+padding:20px;
+border-radius:20px;
+width:90%;
+max-width:500px;
+text-align:left;
+font-family:'Comic Sans MS',cursive;
+line-height:1.6;
+position:relative;
+overflow:hidden;
+}
+
+/* margarita grande */
+
+.bigDaisy{
+position:absolute;
+font-size:180px;
+opacity:0.12;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+pointer-events:none;
+}
+
+/* margaritas flotando */
+
+.daisy{
+position:fixed;
+font-size:28px;
+animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(100vh) rotate(0deg);
+}
+100%{
+transform:translateY(-10vh) rotate(360deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="passwordScreen" class="screen password-screen active">
+
+<h2>🔒 Enter password</h2>
+
+<div class="input-display" id="inputDisplay">••••</div>
+
+<div class="keypad">
+
+<button class="key" onclick="enterDigit('1')">1</button>
+<button class="key" onclick="enterDigit('2')">2</button>
+<button class="key" onclick="enterDigit('3')">3</button>
+
+<button class="key" onclick="enterDigit('4')">4</button>
+<button class="key" onclick="enterDigit('5')">5</button>
+<button class="key" onclick="enterDigit('6')">6</button>
+
+<button class="key" onclick="enterDigit('7')">7</button>
+<button class="key" onclick="enterDigit('8')">8</button>
+<button class="key" onclick="enterDigit('9')">9</button>
+
+<div></div>
+<button class="key" onclick="enterDigit('0')">0</button>
+<div></div>
+
+</div>
+</div>
+
+<div id="notepadScreen" class="screen">
+
+<div class="notepad">
+
+<div class="bigDaisy">🌼</div>
+
+<h3>📅 ¡Feliz día de la mujer!</h3>
+
+<h4>💌 Mi querida Britney</h4>
+
+<p>
+Hoy, en el Día de la Mujer, quiero recordarte lo especial que eres para mí.
+No solo por lo hermosa que eres, sino por la increíble persona que llevas dentro.
+</p>
+
+<p>
+Admiro tu fuerza, tu inteligencia, tu forma de luchar por tus sueños
+y la manera en que iluminas mi vida con tu presencia.
+Eres una mujer maravillosa y me siento muy afortunado de tenerte a mi lado.
+</p>
+
+<p>
+Gracias por tu amor, por tu paciencia y por cada momento
+que compartimos juntos. A tu lado aprendí que el amor verdadero
+se construye día a día con cariño, respeto y confianza.
+</p>
+
+<p>
+Hoy celebro a todas las mujeres,
+pero especialmente a ti, porque eres una parte muy importante de mi vida.
+</p>
+
+<p>
+Feliz Día de la Mujer, mi amor ♡
+</p>
+</div>
+</div>
+
+<script>
+
+const correctPassword='1712'
+let input=''
+
+function enterDigit(digit){
+
+if(input.length<4){
+input+=digit
+}
+
+const display=document.getElementById('inputDisplay')
+display.textContent=input.padEnd(4,'•')
+
+if(input.length===4){
+
+if(input===correctPassword){
+
+document.getElementById('passwordScreen').classList.remove('active')
+document.getElementById('notepadScreen').classList.add('active')
+
+}else{
+
+alert('Contraseña incorrecta')
+input=''
+display.textContent='••••'
+
+}
+
+}
+
+}
+
+/* crear margaritas random */
+
+function createDaisy(){
+
+const daisy=document.createElement("div")
+daisy.className="daisy"
+daisy.innerHTML="🌼"
+
+daisy.style.left=Math.random()*100+"vw"
+
+daisy.style.fontSize=(20+Math.random()*20)+"px"
+
+daisy.style.animationDuration=(4+Math.random()*4)+"s"
+
+document.body.appendChild(daisy)
+
+setTimeout(()=>{
+daisy.remove()
+},8000)
+
+}
+
+setInterval(createDaisy,400)
+
+</script>
+
+</body>
+</html>
